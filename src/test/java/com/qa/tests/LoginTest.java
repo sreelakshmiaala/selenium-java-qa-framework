@@ -1,9 +1,9 @@
-package tests;
+package com.qa.tests;
 
-import base.BaseTest;
+import com.qa.base.BaseTest;
+import com.qa.pages.LoginPage;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-import pages.LoginPage;
 
 public class LoginTest extends BaseTest {
     @Test

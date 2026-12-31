@@ -1,4 +1,4 @@
-package pages;
+package com.qa.pages;
 
 import java.util.Objects;
 import org.openqa.selenium.By;

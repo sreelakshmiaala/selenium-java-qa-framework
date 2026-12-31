@@ -1,8 +1,8 @@
-package base;
+package com.qa.base;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
-import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.Locale;
 import java.util.Properties;
 import org.openqa.selenium.WebDriver;
@@ -19,7 +19,10 @@ public class BaseTest {
     @BeforeMethod
     protected void setUp() throws IOException {
         config = new Properties();
-        try (FileInputStream input = new FileInputStream("config.properties")) {
+        try (InputStream input = BaseTest.class.getResourceAsStream("/config/config.properties")) {
+            if (input == null) {
+                throw new IOException("Configuration resource not found: /config/config.properties");
+            }
             config.load(input);
         }
 
