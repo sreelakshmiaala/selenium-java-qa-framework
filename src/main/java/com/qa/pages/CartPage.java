@@ -17,6 +17,7 @@ public class CartPage {
     private final WebDriverWait wait;
     private final By pageTitle = By.cssSelector("[data-test='title']");
     private final By productNames = By.cssSelector(".cart_item .inventory_item_name");
+    private final By checkoutButton = By.id("checkout");
 
     public CartPage(WebDriver driver) {
         this.driver = Objects.requireNonNull(driver, "driver");
@@ -36,5 +37,11 @@ public class CartPage {
                 .toList();
         LOGGER.info("Cart product names: {}", names);
         return names;
+    }
+
+    public CheckoutPage checkout() {
+        LOGGER.info("Starting checkout");
+        wait.until(ExpectedConditions.elementToBeClickable(checkoutButton)).click();
+        return new CheckoutPage(driver);
     }
 }
