@@ -12,13 +12,11 @@ import org.slf4j.LoggerFactory;
 public class CheckoutCompletePage {
     private static final Logger LOGGER = LoggerFactory.getLogger(CheckoutCompletePage.class);
 
-    private final WebDriver driver;
     private final WebDriverWait wait;
     private final By confirmationMessage = By.cssSelector("[data-test='complete-header']");
 
     public CheckoutCompletePage(WebDriver driver) {
-        this.driver = Objects.requireNonNull(driver, "driver");
-        this.wait = new WebDriverWait(this.driver, Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(Objects.requireNonNull(driver, "driver"), Duration.ofSeconds(10));
     }
 
     public String getConfirmationMessage() {

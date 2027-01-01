@@ -4,6 +4,7 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Objects;
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -50,8 +51,7 @@ public class ProductsPage {
         }
 
         LOGGER.error("Product not found on the products page: {}", productName);
-        throw new org.openqa.selenium.NoSuchElementException(
-                "Product not found on the products page: " + productName);
+        throw new NoSuchElementException("Product not found on the products page: " + productName);
     }
 
     public int getCartItemCount() {
