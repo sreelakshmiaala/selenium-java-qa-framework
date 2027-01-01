@@ -6,8 +6,10 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Method;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Properties;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
@@ -43,7 +45,12 @@ public class BaseTest {
             driver = switch (browser) {
                 case "chrome" -> {
                     WebDriverManager.chromedriver().setup();
-                    yield new ChromeDriver();
+                    ChromeOptions options = new ChromeOptions();
+                    options.setExperimentalOption("prefs", Map.of(
+                            "credentials_enable_service", false,
+                            "profile.password_manager_enabled", false,
+                            "profile.password_manager_leak_detection", false));
+                    yield new ChromeDriver(options);
                 }
                 case "firefox" -> {
                     WebDriverManager.firefoxdriver().setup();
